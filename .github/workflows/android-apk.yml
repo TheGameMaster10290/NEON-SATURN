@@ -5,7 +5,6 @@ on:
   workflow_dispatch:
   push:
     branches: [ main, android-port-wip ]
-  pull_request:
 
 permissions:
   contents: read
@@ -30,12 +29,13 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
 
       - name: Install Android dependencies
         run: |
           sdkmanager --install \
-            "platform-tools" \
             "platforms;android-36" \
             "build-tools;36.1.0" \
             "ndk;30.0.15729638" \
